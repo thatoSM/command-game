@@ -1,0 +1,56 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; background: #0b1020; color: #e8ecff; font: 16px/1.4 system-ui, sans-serif; overflow: hidden; }
+body { display: flex; flex-direction: column; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+button, input { font: inherit; color: inherit; border: 1px solid #3a447a; border-radius: 12px; background: #1b2348; }
+button { cursor: pointer; min-width: 44px; min-height: 44px; touch-action: manipulation; }
+button:active { transform: translateY(1px); background: #2a3468; }
+header { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+h1 { flex: 1; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#timer, #moves { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#timer.low { color: #ff5d73; animation: pulse 0.6s infinite alternate; }
+@keyframes pulse { to { opacity: 0.4; } }
+#stage { flex: 1; min-height: 0; position: relative; }
+#stage canvas { position: absolute; inset: 0; display: block; }
+#hint { position: absolute; z-index: 1; top: 4px; left: 50%; transform: translateX(-50%); width: min(92%, 560px); text-align: center; font-size: 0.9rem; color: #b9c2ee; text-shadow: 0 1px 4px #000; pointer-events: none; }
+#beats { position: absolute; z-index: 1; right: 8px; bottom: 6px; font-size: 0.8rem; text-align: right; color: #ff8a9b; pointer-events: none; }
+#beats b { display: inline-block; width: 10px; height: 10px; margin-left: 3px; border-radius: 50%; border: 1px solid #ff5d73; }
+#beats b.on { background: #ff2d55; }
+#beats b.now { outline: 2px solid #fff; outline-offset: 1px; }
+#bubble { position: absolute; z-index: 2; transform: translate(-50%, -100%); width: max-content; max-width: min(260px, 80%); padding: 8px 12px; border-radius: 14px; background: #fff; color: #171c38; font-weight: 600; font-size: 0.9rem; box-shadow: 0 6px 24px #0008; animation: pop 0.2s ease-out; pointer-events: none; }
+@keyframes pop { from { scale: 0.6; opacity: 0; } }
+footer { padding: 6px 10px 10px; width: min(100%, 640px); margin: 0 auto; }
+#heard { min-height: 2.8em; font-size: 0.9rem; color: #b9c2ee; text-align: center; }
+#heard q { color: #fff; font-weight: 600; }
+#heard span { display: inline-block; margin: 2px 3px; padding: 0 8px; border-radius: 9px; background: #2a3468; }
+#heard span.now { background: #46f08a; color: #06210f; }
+#heard span.done { opacity: 0.45; }
+form { display: flex; gap: 8px; margin-bottom: 8px; }
+input { flex: 1; min-width: 0; padding: 8px 12px; }
+#mic { font-size: 1.4rem; width: 56px; background: #ff6b4a; border-color: #ff9a82; }
+#mic.listening { animation: ring 0.8s infinite; background: #ff2d55; }
+@keyframes ring { from { box-shadow: 0 0 0 0 #ff2d5599; } to { box-shadow: 0 0 0 12px #ff2d5500; } }
+#send { padding: 0 16px; }
+#pad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+#pad button { min-width: 0; font-size: 1.1rem; line-height: 1.1; padding: 4px 0; }
+#pad small { display: block; font-size: 0.62rem; color: #b9c2ee; }
+#overlay { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: #060915cc; padding: 16px; }
+#card { width: min(100%, 420px); max-height: 100%; overflow: auto; padding: 20px; border-radius: 20px; background: #151c3d; border: 1px solid #3a447a; text-align: center; animation: pop 0.25s ease-out; }
+#card h2 { margin-bottom: 8px; }
+#card p { margin-bottom: 12px; color: #b9c2ee; }
+#card .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+#card .row button { padding: 0 18px; }
+#card button.primary { background: #46f08a; border-color: #46f08a; color: #06210f; font-weight: 700; }
+.stars { font-size: 3rem; letter-spacing: 6px; color: #3a447a; margin-bottom: 6px; }
+.stars i { font-style: normal; display: inline-block; }
+.stars i.lit { color: #ffd166; text-shadow: 0 0 18px #ffd16688; animation: pop 0.35s ease-out backwards; }
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+.levels button { padding: 6px 0; }
+.levels small { display: block; color: #ffd166; font-size: 0.7rem; min-height: 1em; }
+.levels button.current { border-color: #46f08a; }
+@media (orientation: landscape) and (max-height: 560px) {
+  body { display: grid; grid-template: auto 1fr / 1fr minmax(260px, 40%); }
+  header { grid-column: 1 / -1; }
+  footer { align-self: center; }
+  #pad { grid-template-columns: repeat(4, 1fr); }
+}
