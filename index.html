@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+    <title>Command: a voice puzzle game</title>
+  </head>
+  <body>
+    <header>
+      <button id="menuBtn" aria-label="Levels">☰</button>
+      <h1 id="title">Command</h1>
+      <span id="timer" hidden></span>
+      <span id="moves"></span>
+      <button id="restartBtn" aria-label="Restart level">↻</button>
+      <button id="muteBtn" aria-label="Sound">🔊</button>
+    </header>
+    <main id="stage">
+      <p id="hint"></p>
+      <div id="beats"></div>
+      <div id="bubble" role="status" hidden></div>
+    </main>
+    <footer>
+      <div id="heard" aria-live="polite">Tap the mic, or type a command.</div>
+      <form id="form">
+        <button type="button" id="mic" aria-label="Speak a command">🎤</button>
+        <input id="input" type="text" placeholder="forward 2, turn left…" autocomplete="off" autocapitalize="off" enterkeyhint="send" />
+        <button id="send">Go</button>
+      </form>
+      <div id="pad">
+        <button data-say="turn left">⟲<small>left</small></button>
+        <button data-say="forward">↑<small>forward</small></button>
+        <button data-say="turn right">⟳<small>right</small></button>
+        <button data-say="back">↓<small>back</small></button>
+        <button data-say="pick up">✋<small>pick up</small></button>
+        <button data-say="drop">⤓<small>drop</small></button>
+        <button data-say="wait">⏳<small>wait</small></button>
+      </div>
+    </footer>
+    <div id="overlay" hidden><div id="card"></div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
