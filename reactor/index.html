@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☢️</text></svg>" />
+    <title>Reactor</title>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="hud" hidden>
+      <div><small>CORES</small><span id="cores"></span></div>
+      <span id="time"></span>
+      <div><small>HITS LEFT</small><span id="lives"></span></div>
+    </div>
+    <div id="flash"></div>
+    <div id="menu">
+      <h1>REACTOR</h1>
+      <p>Feed it 24 cores in 90 seconds. Don't get hit twice.</p>
+      <button id="play">PLAY</button>
+      <p>Needs a keyboard</p>
+    </div>
+    <div id="end" hidden>
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <p>Press any key to go again</p>
+    </div>
+    <script type="module" src="/src/reactor/main.ts"></script>
+  </body>
+</html>

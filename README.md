@@ -16,6 +16,15 @@ A 3D puzzle game you play by talking. Tell the robot `forward 3`, `turn left`, `
 Speech is recognised on your device by Whisper tiny. Nothing you say is sent anywhere. The first use
 of the mic downloads the model (about 40 MB) from Hugging Face, and the speech engine from jsDelivr.
 
+## Reactor
+
+A second, separate game in this repository: https://thatosm.github.io/command-game/reactor/
+
+Get 24 power cores into the reactor in 90 seconds while a hunter robot chases you. WASD moves,
+Space dashes, E grabs and throws. A red lane warns of each lunge; one hit costs a core, two end the
+round. The rules are in `src/reactor/sim.ts`, and `tests/reactor-tune.test.ts` plays 600 rounds with a
+bot to hold the win rate near one in three. It uses only three.js and code-generated art and sound.
+
 ## Develop
 
 ```sh
